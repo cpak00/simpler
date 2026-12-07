@@ -69,6 +69,8 @@ def _execution_ends(records):
 
 _KERNEL = {"KERNEL_BEGIN", "KERNEL_END"}
 _SCHEDULER = {
+    "BLOCK_SYNC_ARRIVE": "Block barrier arrived",
+    "BLOCK_SYNC_RELEASE": "Block barrier released",
     "ROW_BEGIN": "Calendar row begins",
     "ROW_RETIRED": "Row retired",
     "INPUTS_READY": "Inputs satisfied",

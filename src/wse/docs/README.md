@@ -1,5 +1,8 @@
 # WSE simulation
 
+For orchestration-defined groups and reusable in-kernel `group.sync()`, see
+[in-kernel groups](groups-and-peer-dma.md). Cross-reticle SRAM DMA remains deferred.
+
 `wsesim` is a peer platform of `a2a3sim` and `a5sim`. It implements
 `host_build_graph` on the Host and a homogeneous Core/PE executor on the CPU.
 There is no AICPU component or WSE-specific Python binding. Applications use the

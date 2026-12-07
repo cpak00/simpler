@@ -23,6 +23,10 @@ namespace wse {
 namespace {
 const char *record_kind(WseEventKind kind) {
     switch (kind) {
+    case WseEventKind::BLOCK_SYNC_ARRIVE:
+        return "BLOCK_SYNC_ARRIVE";
+    case WseEventKind::BLOCK_SYNC_RELEASE:
+        return "BLOCK_SYNC_RELEASE";
     case WseEventKind::THREAD_BEGIN:
         return "KERNEL_BEGIN";
     case WseEventKind::THREAD_END:

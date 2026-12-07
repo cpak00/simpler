@@ -14,12 +14,13 @@
 #include "launch.h"
 #include "sram_storage.h"
 #include "dma_engine.h"
+#include "group_service.h"
 
 class DeviceRunner : public WseHostRunner {
 public:
     DeviceRunner();
     explicit DeviceRunner(wse::SramStorage::DeviceGroup group);
-    void bind_group_memory(int32_t device_id) override { sram_.bind_group_memory(device_id); }
+    void bind_group_memory(int32_t device_id) override;
     void *allocate_tensor(size_t bytes) override;
     void initialize_fixed_memory() override;
     std::vector<wse::GlobalMemoryWindow> global_memory_windows() const override {
@@ -38,7 +39,7 @@ public:
     const char *cpu_sim_target_family() const override { return "wsesim"; }
     int prepare_launch_shape(Runtime &, const CallConfig &) override;
     int prepare_execution(
-        Runtime &, const CallConfig &, uint32_t, const NativeRunIdentity &, std::unique_ptr<PreparedExecution> *
+        Runtime &, const CallConfig &, uint32_t, const NativeRunIdentity &, const NativeRunDescriptor &, std::unique_ptr<PreparedExecution> *
     ) override;
     void abandon_prepared_execution(PreparedExecution &) noexcept override;
     int poll_execution(const ActiveExecution &) override;
@@ -52,6 +53,7 @@ private:
     void clear_fixed_memory();
     void unload_executor();
     wse::SramStorage sram_;
+    std::unique_ptr<wse::GroupService> group_service_;
     std::vector<std::unique_ptr<wse::DmaEngine>> dma_engines_;
     MemoryAllocator host_graph_storage_;
     struct ActiveRun;

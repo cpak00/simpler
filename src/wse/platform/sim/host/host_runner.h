@@ -171,7 +171,7 @@ public:
     /** Submit a Runtime and retain all state needed to query and drain it. */
     virtual int prepare_execution(
         Runtime &runtime, const CallConfig &config, uint32_t pipeline_slot, const NativeRunIdentity &identity,
-        std::unique_ptr<PreparedExecution> *prepared
+        const NativeRunDescriptor &native, std::unique_ptr<PreparedExecution> *prepared
     ) = 0;
     /**
      * Allocate the active owner before entering the backend. An escaping backend

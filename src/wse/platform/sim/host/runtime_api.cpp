@@ -1072,7 +1072,7 @@ int simpler_prepare_run(
             STRACE("chip.run.prepare_execution");
             rc = runner->prepare_execution(
                 *state->runtime, state->config, state->descriptor.pipeline_slot, state->identity(),
-                &state->prepared_execution
+                state->descriptor, &state->prepared_execution
             );
         }
         if (rc != 0) return cleanup_failed_prepare(state, rc);
