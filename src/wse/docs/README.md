@@ -49,6 +49,13 @@ The default has 36 Cores (Core 0 through Core 35), four PEs per Core, and 100 Mi
 a 256 KiB runtime reservation. Change this build input and rebuild to use another
 fixed device model. Configuration is not changed through Python during execution.
 
+An alternate immutable build input can be selected with the CMake file parameter
+`SIMPLER_WSE_CONFIG_FILE`. Keep its build cache and runtime libraries separate
+from the default build. The L25 30-Core acceptance model and an explicit test
+build/run entry are documented in
+[WSE test configurations](../../../tests/st/wse/configs/README.md).
+The shared default remains 36 Cores.
+
 Worker initialization maps local SRAM, the GM domain shared by four Device IDs,
 and the two synchronization regions on each Device. At L2 the Host selects the initialized Device with
 `memory = worker.device_memory()`, then queries `memory.get_base_addr(coreid=...)`
