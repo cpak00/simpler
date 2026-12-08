@@ -178,3 +178,24 @@ offset, extent, generation)` references, peer SRAM backing mappings and a typed
 DMA source. It must retain the same event-slot lifecycle and source-reuse protocol.
 These changes are not implemented by the group feature. See the
 [implementation status](groups-and-peer-dma-implementation.md).
+
+## Native LINX execution and local store ordering
+
+WSE kernels use private native LINX tiles. The loader binds the kernel image's
+LINX PE index to the physical WSE PE before invoking the entry, including
+noncontiguous selections such as PEs 1 and 3. System-group rank and BlockGroup
+rank follow their declared member order independently of that physical index.
+
+LINX CPU loads, stores and arithmetic execute inline. `wse/pipe_sync.h` orders
+completed stores before scalar consumption or publication with a sequentially
+consistent CPU fence. Peer rendezvous and payload lifetime still use the
+explicit WSE Group/BlockGroup and DMA wait/release/acknowledgement protocol.
+
+`groups/test_linx_collective.py` checks actual private LINX matrix/vector
+operations on four reticles, Cores 2/6 and PEs 1/3, with remapped child indices,
+three invocations through the same buffers and empty PE work. A producer
+publishes a matrix to home GM; after group readiness its consumer pulls it by
+DMA into its own SRAM, consumes it, then acknowledges before reuse.
+`memory_access/test_masked_access.py` checks disabled invalid indices and
+repeated active gather/scatter lanes: measured traffic preserves repeats while
+the unique footprint retains its holes.
